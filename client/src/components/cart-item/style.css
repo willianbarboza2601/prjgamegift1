@@ -1,0 +1,33 @@
+.cart-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 1.5rem;
+    justify-content: space-between;
+
+    padding: 1.5rem;
+    background-color: #21182b;
+    border: 1px solid #594669;
+    border-radius: 0.75rem;
+
+    color: white;
+}
+
+.cart-item-image {
+    width: 180px;
+    height: auto;
+    border-radius: 0.5rem;
+}
+
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: left;
+}
+
+.cart-item-info h2,
+.cart-item-info p {
+    margin: 0;
+}
+

@@ -1,0 +1,47 @@
+.game-carousel-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 2rem;
+}
+
+.game-carousel-item h1 {
+    text-align: left;
+    color: rgb(223, 222, 222);
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.game-carousel .p-carousel-indicator button {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #777;
+    transition: all 0.3s ease;
+}
+
+.game-carousel .p-carousel-indicator.p-highlight button {
+    width: 32px;
+    background-color: #8b5cf6;
+    border-radius: 10px;
+}
+
+.game-carousel .p-carousel-container {
+    position: relative;
+}
+
+.game-carousel .p-carousel-prev,
+.game-carousel .p-carousel-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.game-carousel .p-carousel-prev {
+    left: 0.5rem;
+}
+
+.game-carousel .p-carousel-next {
+    right: 0.5rem;
+}
