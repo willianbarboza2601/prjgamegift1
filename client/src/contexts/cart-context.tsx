@@ -1,13 +1,14 @@
 import { createContext, useState } from "react";
 import type { ReactNode } from "react";
 import type { IProduct, ICartItem } from "@/commons/type";
-import { getCart, addToCart, updateCartItemQuantity, removeCartItem } from "@/services/cart-service";
+import { getCart, addToCart, updateCartItemQuantity, removeCartItem, clearCart } from "@/services/cart-service";
 
 interface CartContextType {
     cart: ICartItem[];
     handleAddProduct: (product: IProduct, quantity: number) => boolean;
     handleUpdateQuantity: (productId: number, quantity: number) => void;
     handleRemoveProduct: (productId: number) => void;
+    handleClearCart: () => void;
 };
 
 interface CartProviderProps {
@@ -39,13 +40,19 @@ export const CartProvider = ({ children }: CartProviderProps) => {
         setCart(updatedCart);
     };
 
+    const handleClearCart = () => {
+        clearCart();
+        setCart([]);
+    };
+
     return(
         <CartContext.Provider
             value={{
                 cart,
                 handleAddProduct,
                 handleUpdateQuantity,
-                handleRemoveProduct
+                handleRemoveProduct,
+                handleClearCart
             }}
         >
             {children}

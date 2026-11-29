@@ -1,0 +1,54 @@
+
+.addresses-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.addresses-page h1 {
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+}
+
+.addresses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.address-card {
+    background-color: #241b30;
+    border: 1px solid #ffffff15;
+    border-radius: 10px;
+    padding: 1.5rem;
+    color: white;
+}
+
+.address-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+}
+
+.address-card h3 i {
+    color: #c084fc;
+}
+
+.address-card p {
+    margin: 0.5rem 0;
+    color: #d1c5df;
+}
+
+.addresses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.addresses-header h1 {
+    margin: 0;
+}

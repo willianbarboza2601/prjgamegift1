@@ -13,24 +13,14 @@
     margin: 2rem 0;
 }
 
-.checkout-content-coupon,
-.checkout-content-payment {
-    padding: 1.5rem;
-    background-color: #21182b;
-    border: 1px solid #594669;
-    border-radius: 0.75rem;
-}
-
-.checkout-content-coupon input {
-    padding: 0.75rem;
-    border-radius: 0.5rem;
-    border: 1px solid #594669;
-}
-
 .checkout-content-payment {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    padding: 1.5rem;
+    background-color: #21182b;
+    border: 1px solid #594669;
+    border-radius: 0.75rem;
 }
 
 .checkout-content-payment label {
@@ -38,4 +28,80 @@
     align-items: center;
     gap: 0.75rem;
     cursor: pointer;
+}
+
+.checkout-content-address {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: #21182b;
+    border: 1px solid #594669;
+    border-radius: 0.75rem;
+}
+
+.checkout-address-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #594669;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+.checkout-address-option:has(input:checked) {
+    border-color: #c084fc;
+    background-color: #352443;
+}
+
+.checkout-address-option p {
+    margin: 0.25rem 0;
+}
+
+.checkout-content-address button {
+    align-self: flex-start;
+}
+
+.checkout-content-freight {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: #21182b;
+    border: 1px solid #594669;
+    border-radius: 0.75rem;
+}
+
+.checkout-freight-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #594669;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+.checkout-freight-option:has(input:checked) {
+    border-color: #c084fc;
+    background-color: #352443;
+}
+
+.checkout-freight-option i {
+    font-size: 1.5rem;
+    color: #c084fc;
+}
+
+.freight-information {
+    flex: 1;
+}
+
+.freight-information p {
+    margin: 0.3rem 0 0;
+    font-size: 0.85rem;
+}
+
+.freight-price {
+    white-space: nowrap;
 }

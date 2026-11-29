@@ -11,6 +11,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RequestMapping("/addresses")
 @RestController
 public class AddressController {
@@ -32,16 +34,36 @@ public class AddressController {
         return ResponseEntity.status(HttpStatus.CREATED).body(addressMapper.toDto(address));
     }
 
-    @GetMapping("{id}")
-    public ResponseEntity<AddressDTO> findById(@PathVariable @Valid Long id){
-        Address address = addressService.findById(id);
+    @GetMapping
+    public ResponseEntity<List<AddressDTO>> findAll(
+            Authentication authentication) {
 
-        if(address != null){
-            return ResponseEntity.status(HttpStatus.OK).body(
-                    addressMapper.toDto(address)
-            );
+        String email = authentication.getName();
+
+        List<Address> addresses =
+                addressService.findAllByUserEmail(email);
+
+        List<AddressDTO> response = addresses.stream()
+                .map(addressMapper::toDto)
+                .toList();
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("{id}")
+    public ResponseEntity<AddressDTO> findById(
+            @PathVariable Long id,
+            Authentication authentication) {
+
+        String email = authentication.getName();
+
+        Address address = addressService.findByIdAndUserEmail(id, email);
+
+        if (address != null) {
+            return ResponseEntity.ok(addressMapper.toDto(address));
         } else {
-            return ResponseEntity.noContent().build();
+            return ResponseEntity.notFound().build();
         }
     }
+
 }

@@ -33,6 +33,33 @@
     border-bottom: 1px solid #594669;
 }
 
+.order-review-address,
+.order-review-freight {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid #594669;
+    border-radius: 0.75rem;
+    background-color: #21182b;
+}
+
+.order-review-address h2,
+.order-review-freight h2 {
+    margin: 0 0 0.5rem;
+}
+
+.order-review-address p,
+.order-review-freight p {
+    margin: 0;
+}
+
+.order-review-address i,
+.order-review-freight i {
+    color: #c084fc;
+}
+
 @media (max-width: 900px) {
     .order-review-content {
         grid-template-columns: 1fr;

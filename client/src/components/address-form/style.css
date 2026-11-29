@@ -1,0 +1,43 @@
+.address-dialog {
+    width: 450px;
+    max-width: 95vw;
+}
+
+.address-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.address-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.address-field label {
+    font-weight: 500;
+}
+
+.address-field input {
+    width: 100%;
+}
+
+.address-field small:empty {
+    display: none;
+}
+
+.cep-search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cep-search input {
+    flex: 1;
+    min-width: 0;
+}
+
+.cep-search button {
+    flex-shrink: 0;
+}

@@ -9,7 +9,8 @@ import java.util.List;
 
 public interface IOrderService {
     List<Order> findAll();
-    Order save(String email, Long addressId, List<OrderItemRequestDTO> items);
+    Order save(String email, Long addressId, Long freightId, String payment, List<OrderItemRequestDTO> items);
     BigDecimal calculateTotalPrice(Long orderId);
     List<Order> findAllByUserEmail(String email);
+
 }

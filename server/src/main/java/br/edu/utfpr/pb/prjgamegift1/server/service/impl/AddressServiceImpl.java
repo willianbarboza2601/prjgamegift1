@@ -34,4 +34,21 @@ public class AddressServiceImpl implements IAddressService {
         return this.addressRepository.save(address);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<Address> findAllByUserEmail(String email) {
+
+        return this.addressRepository.findAllByUserEmail(email);
+
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Address findByIdAndUserEmail(Long id, String email) {
+
+        return this.addressRepository
+                .findByIdAndUserEmail(id, email)
+                .orElse(null);
+    }
+
 }

@@ -30,4 +30,22 @@ public class OrderResponseDTO {
 
     @NotNull
     private BigDecimal totalPrice;
+
+    @NotNull
+    private Long freightId;
+
+    @NotNull
+    private String freightName;
+
+    @NotNull
+    private String freightCompany;
+
+    @NotNull
+    private BigDecimal freightPrice;
+
+    @NotNull
+    private Integer deliveryTime;
+
+    @NotNull
+    private String payment;
 }

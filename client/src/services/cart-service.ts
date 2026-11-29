@@ -69,3 +69,7 @@ export function removeCartItem(productId: number): ICartItem[] {
 
     return updatedCart;
 }
+
+export function clearCart(): void {
+    localStorage.removeItem(CART_KEY);
+}

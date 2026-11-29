@@ -12,6 +12,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class AddressDTO {
+    private Long id;
+
     @NotNull
     @Size(min = 5, max = 100)
     private String street;

@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -31,4 +32,23 @@ public class Order {
     @ManyToOne
     @JoinColumn(name = "address_id", referencedColumnName = "id")
     private Address address;
+
+    @NotNull
+    private Long freightId;
+
+    @NotNull
+    private String freightName;
+
+    @NotNull
+    private String freightCompany;
+
+    @NotNull
+    @Column(precision = 10, scale = 2)
+    private BigDecimal freightPrice;
+
+    @NotNull
+    private Integer deliveryTime;
+
+    @NotNull
+    private String payment;
 }

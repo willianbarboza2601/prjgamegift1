@@ -1,65 +1,21 @@
-#root {
-  text-align: center;
+:root {
+    --page-background: #171021;
+    --header-background: #230d36;
+    --footer-background: #230d36;
+    --card-background: #291e38;
+    --button-color: #7952a3;
+    --primary-color: #694195;
+    --hover-color: #c084fc;
+    --text-light: #ffffff;
+    --text-dark: #222222;
 }
 
-#root main{
-  margin-inline: auto;  
+html, body, #root {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
 }
 
-.top-menu-layout{
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  background-color: var(--background-color);
-}
-
-.top-menu-layout > .top-menu{
-  justify-self: end;
-}
-
-.top-menu-layout > a{
-  justify-self: start;
-}
-
-.top-menu{
-  background-color: var(--background-color);
-  border: none;
-}
-
-.top-menu .p-menubar-root-list{
-  gap: 1rem;
-}
-
-.menu-search{
-  position: relative;
-}
-
-.menu-search .pi-search{
-  position: absolute;
-  left: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: gray;
-}
-
-.menu-search input{
-  padding-left: 2.25rem;
-  height: 2rem;
-  border-radius: 20px;
-  background-color: white;
-  border: none;
-  width: 400px;
-}
-
-.menu-search input::-webkit-search-cancel-button{
-  width: 1rem;
-  height: 1rem;
-  appearance: none;
-  background: url("/imgHeader/X.svg") center / contain no-repeat;
-}
-
-.menu-logo{
-  display: block;
-  height: 4rem;
-  width: auto;
+* {
+    box-sizing: border-box;
 }

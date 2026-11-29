@@ -44,6 +44,8 @@ public class OrderController {
         Order savedOrder = orderService.save(
                 email,
                 orderDTO.getAddressId(),
+                orderDTO.getFreightId(),
+                orderDTO.getPayment(),
                 orderDTO.getOrderItems()
         );
 
@@ -74,6 +76,13 @@ public class OrderController {
         response.setTotalPrice(
                 orderService.calculateTotalPrice(order.getId())
         );
+
+        response.setFreightId(order.getFreightId());
+        response.setFreightName(order.getFreightName());
+        response.setFreightCompany(order.getFreightCompany());
+        response.setFreightPrice(order.getFreightPrice());
+        response.setDeliveryTime(order.getDeliveryTime());
+        response.setPayment(order.getPayment());
 
         return response;
     }

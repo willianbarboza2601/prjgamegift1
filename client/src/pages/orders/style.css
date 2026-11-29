@@ -1,0 +1,140 @@
+.order-card {
+    background-color: #241b30;
+    color: white;
+    border: 1px solid #594669;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+}
+
+.orders-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.orders-page h1 {
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.order-card {
+    background-color: #241b30;
+    border: 1px solid #594669;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+}
+
+.order-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ffffff20;
+}
+
+.order-card-header h2 {
+    margin: 0;
+}
+
+.order-card-header span {
+    color: #c4b7d2;
+    font-size: 0.9rem;
+}
+
+.order-card-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-card-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #ffffff20;
+}
+
+.order-card-item a {
+    color: white;
+    text-decoration: none;
+}
+
+.order-card-item a:hover {
+    color: #c084fc;
+}
+
+.order-card-item strong {
+    text-align: right;
+}
+
+.order-card-details {
+    padding: 1rem 0;
+}
+
+.order-card-details p {
+    margin: 0.5rem 0;
+}
+
+.order-card-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #ffffff20;
+    padding-top: 1rem;
+}
+
+.order-card-total strong {
+    font-size: 1.4rem;
+}
+
+.orders-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 40vh;
+    gap: 1rem;
+}
+
+.orders-empty i {
+    font-size: 4rem;
+    color: #c084fc;
+}
+
+.orders-empty a {
+    color: #c084fc;
+    text-decoration: none;
+}
+
+.order-card-details {
+    padding: 1rem 0;
+    text-align: left;
+}
+
+.order-card-details p {
+    margin: 0.5rem 0;
+    color: #d1c5df;
+}
+
+.order-card-details strong {
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .order-card-item {
+        grid-template-columns: 1fr;
+    }
+
+    .order-card-item strong {
+        text-align: left;
+    }
+}

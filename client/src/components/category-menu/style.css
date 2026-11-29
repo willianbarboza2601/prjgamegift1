@@ -1,0 +1,43 @@
+.category-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    padding: 0.8rem 1rem;
+    background-color: var(--background-color);
+    border-bottom: 1px solid #0000004d;
+    border-top: 1px solid #0000004d;
+}
+
+.category-menu-item {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    transition: color 0.2s;
+    text-decoration: none;
+}
+
+.category-menu-item:hover {
+    color: #c084fc;
+}
+
+.category-menu-items {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    transition: color 0.2s;
+    text-decoration: none;
+}
+
+.category-menu-items:hover {
+    color: #c084fc;
+}
