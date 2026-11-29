@@ -6,18 +6,13 @@
     text-align: center;
     min-height: 60vh;
     gap: 1.5rem;
-    padding: 2rem;
 }
 
 .order-success-page > i {
-    font-size: 5rem;
-    color: #22c55e;
+    font-size: clamp(3rem, 8vw, 5rem);
+    color: var(--success-color);
 }
 
-.order-success-page h1 {
-    margin: 0;
-}
-
-.order-success-page p {
+.order-success-page :is(h1, p) {
     margin: 0;
 }

@@ -1,14 +1,5 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;  
-  --background-color: #230C39;
-  --background-color2: #120C18;
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
 }
-
-body {
-  margin: 0px;
-  min-width: 320px;
-  min-height: 100vh;
-}
-

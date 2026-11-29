@@ -1,43 +1,22 @@
 .address-dialog {
-    width: 450px;
-    max-width: 95vw;
-}
-
-.address-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.address-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.address-field label {
-    font-weight: 500;
-}
-
-.address-field input {
-    width: 100%;
+    width: min(28rem, calc(100% - 2 * var(--page-gutter)));
 }
 
 .address-field small:empty {
     display: none;
 }
 
-.cep-search {
+.address-field > div:has(> #cep) {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-.cep-search input {
+.address-field #cep {
     flex: 1;
-    min-width: 0;
+    width: 0;
 }
 
-.cep-search button {
+.address-field > div:has(> #cep) button {
     flex-shrink: 0;
 }

@@ -1,19 +1,13 @@
-
 .product-card {
     display: flex;
     flex-direction: column;
-    background-color: #241b30;
-    border: 1px solid #ffffff15;
-    border-radius: 10px;
-    overflow: hidden;
     text-decoration: none;
-    color: white;
     transition: transform 0.2s, border-color 0.2s;
 }
 
-.product-card:hover {
+.product-card:is(:hover, :focus-visible) {
     transform: translateY(-4px);
-    border-color: #9163c4;
+    border-color: var(--hover-color);
 }
 
 .product-card-image {
@@ -21,6 +15,7 @@
     aspect-ratio: 16 / 10;
     object-fit: cover;
     display: block;
+    border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0;
 }
 
 .product-card-content {
@@ -42,8 +37,8 @@
 }
 
 .product-card-button {
-    background-color: #694195;
-    border-radius: 5px;
+    background-color: var(--primary-color);
+    border-radius: var(--control-radius);
     padding: 0.7rem;
     text-align: center;
     font-size: 0.9rem;

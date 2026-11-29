@@ -2,21 +2,12 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-
-    padding: 2rem;
-    min-height: 420px;
-
-    background-color: #21182b;
-    border: 1px solid #594669;
-    border-radius: 0.75rem;
-
-    color: white;
-    text-align: left;
+    padding: var(--card-padding);
 }
 
 .product-purchase-category {
     margin: 0;
-    color: #b48cff;
+    color: var(--hover-color);
     font-size: 0.875rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -29,7 +20,7 @@
 }
 
 .product-purchase-price span {
-    color: #b9adc4;
+    color: var(--text-muted);
     font-size: 0.9rem;
 }
 
@@ -44,54 +35,19 @@
     gap: 0.75rem;
 }
 
-.product-purchase-quantity-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.product-purchase-quantity-controls button {
-    width: 40px;
-    height: 40px;
-
-    background-color: #493758;
-    color: white;
-
-    border: none;
-    border-radius: 0.5rem;
-    cursor: pointer;
-}
-
-.product-purchase-quantity-controls button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
 .product-purchase-total {
+    flex-wrap: wrap;
+    gap: 0.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
 
     padding-top: 1rem;
-    border-top: 1px solid #594669;
+    border-top: 1px solid var(--border-color);
 }
 
 .product-purchase-total strong {
     font-size: 1.4rem;
-}
-
-.product-purchase .p-button.product-purchase-add {
-    width: 100%;
-    justify-content: center;
-
-    background-color: #8051d9;
-    border-color: #8051d9;
-    color: white;
-}
-
-.product-purchase .p-button.product-purchase-add:hover {
-    background-color: #693ac1;
-    border-color: #693ac1;
 }
 
 .product-purchase-payment {
@@ -101,7 +57,7 @@
     gap: 0.75rem;
     margin-top: auto;
     padding-top: 1rem;
-    border-top: 1px solid #594669;
+    border-top: 1px solid var(--border-color);
 }
 
 .product-purchase-payment h3 {
@@ -114,20 +70,4 @@
     width: 220px;
     max-width: 100%;
     height: auto;
-}
-
-/* Toast de sucesso */
-.p-toast .p-toast-message.p-toast-message-success {
-    background-color: #163d2a;
-    border: 1px solid #22c55e;
-    color: #ffffff;
-    opacity: 1;
-}
-
-/* Toast informativo */
-.p-toast .p-toast-message.p-toast-message-info {
-    background-color: #172e4d;
-    border: 1px solid #3b82f6;
-    color: #ffffff;
-    opacity: 1;
 }

@@ -5,12 +5,6 @@ import type { IProduct } from "@/commons/type";
 import { findAll } from "@/services/product-service";
 import { Link } from "react-router-dom";
 
-type Game = {
-    id: number;
-    name: string;
-    image: string;
-};
-
 export default function GameCarousel(){
     const [products, setProducts] = useState<IProduct[]>([]);
 
@@ -21,8 +15,9 @@ export default function GameCarousel(){
                 
                 const featuredIds = [2, 3, 5];
 
-                const featuredProducts = data.filter((product) =>
-                    featuredIds.includes(product.id)
+                const featuredProducts = data.filter(
+                    (product) =>
+                        product.id !== undefined && featuredIds.includes(product.id)
                 );
 
                 setProducts(featuredProducts);

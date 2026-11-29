@@ -8,14 +8,220 @@
     --hover-color: #c084fc;
     --text-light: #ffffff;
     --text-dark: #222222;
-}
+    --text-muted: color-mix(in srgb, var(--text-light) 78%, var(--card-background));
+    --border-color: color-mix(in srgb, var(--hover-color) 35%, var(--card-background));
+    --input-background: color-mix(in srgb, var(--card-background) 80%, var(--primary-color));
+    --error-color: #fca5a5;
+    --success-color: #86efac;
 
-html, body, #root {
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
+    --page-width: 87.5rem;
+    --page-gutter: clamp(1rem, 4vw, 3rem);
+    --page-spacing: clamp(1.5rem, 4vw, 3rem);
+    --section-gap: clamp(1rem, 3vw, 2rem);
+    --card-padding: clamp(0.875rem, 2.5vw, 1.5rem);
+    --card-radius: 0.75rem;
+    --control-radius: 0.5rem;
 }
 
 * {
     box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--page-background);
+    color: var(--text-light);
+}
+
+.p-component {
+    font-family: inherit;
+}
+
+:where(a, button, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--hover-color);
+    outline-offset: 3px;
+}
+
+:is(.products-list, .product-page, .cart-page, .checkout-page, .order-review-page,
+    .order-success-page, .orders-page, .addresses-page, .login-page, .register-page) {
+    width: 100%;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding: var(--page-spacing) var(--page-gutter);
+}
+
+.app-content :where(h1) {
+    margin: 0 0 var(--section-gap);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+}
+
+:is(.product-card, .product-details-info, .product-purchase, .cart-item, .cart-summary,
+    .checkout-steps-container, .checkout-content-address, .checkout-content-freight,
+    .checkout-content-payment, .order-review-products, .order-review-summary,
+    .order-card, .address-card, .p-card, .p-dialog) {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    color: var(--text-light);
+}
+
+:is(.p-dialog-header, .p-dialog-content, .p-dialog-footer) {
+    background: var(--card-background);
+    color: var(--text-light);
+}
+
+.p-dialog .p-dialog-header-icon {
+    color: var(--text-muted);
+}
+
+.p-dialog .p-dialog-header-icon:enabled:hover {
+    background: var(--input-background);
+    color: var(--text-light);
+}
+
+:is(.p-inputtext, .menu-search input) {
+    min-width: 0;
+    background: var(--input-background);
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--control-radius);
+}
+
+:is(.p-inputtext, .menu-search input)::placeholder {
+    color: var(--text-muted);
+}
+
+.p-inputtext:enabled:hover,
+.p-inputtext:enabled:focus {
+    border-color: var(--hover-color);
+}
+
+.p-inputtext:enabled:focus,
+.p-button:focus-visible {
+    box-shadow: none;
+}
+
+.p-inputtext.p-invalid,
+.p-invalid > .p-inputtext {
+    border-color: var(--error-color);
+}
+
+:is(.p-error, .login-error, .register-error) {
+    color: var(--error-color);
+    font-size: 0.875rem;
+}
+
+.p-password :is(.p-icon, .p-input-icon) {
+    color: var(--text-muted);
+}
+
+input[type="radio"] {
+    accent-color: var(--hover-color);
+}
+
+.p-button,
+:is(.cart-item-quantity-buttons, .product-purchase-quantity-controls) button {
+    min-height: 2.5rem;
+    border-radius: var(--control-radius);
+}
+
+.p-button:not(.p-button-text, .p-button-outlined, .p-button-link),
+:is(.cart-item-quantity-buttons, .product-purchase-quantity-controls) button {
+    color: var(--text-light);
+    background: var(--button-color);
+    border: 1px solid var(--button-color);
+}
+
+.p-button:not(.p-button-text, .p-button-outlined, .p-button-link):enabled:hover,
+:is(.cart-item-quantity-buttons, .product-purchase-quantity-controls) button:enabled:hover {
+    background: var(--primary-color);
+    border-color: var(--hover-color);
+}
+
+.p-button.p-button-outlined {
+    color: var(--hover-color);
+    border-color: var(--border-color);
+}
+
+.p-button.p-button-outlined:enabled:hover {
+    background: var(--input-background);
+    border-color: var(--hover-color);
+}
+
+.p-button.p-button-danger.p-button-text {
+    color: var(--error-color);
+}
+
+.p-button.p-button-danger.p-button-text:enabled:hover {
+    background: var(--input-background);
+}
+
+:is(.cart-item-quantity-buttons, .product-purchase-quantity-controls) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+:is(.cart-item-quantity-buttons, .product-purchase-quantity-controls) button {
+    min-width: 2.5rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+:is(.cart-item-quantity-buttons, .product-purchase-quantity-controls) button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.p-toast {
+    max-width: calc(100vw - 2rem);
+}
+
+.p-toast .p-toast-message {
+    background: var(--card-background);
+    color: var(--text-light);
+}
+
+:is(.login-page, .register-page) {
+    display: grid;
+    justify-items: center;
+}
+
+:is(.login-card, .register-card) {
+    width: min(100%, 28rem);
+    min-width: 0;
+}
+
+:is(.login-card, .register-card) .p-card-body {
+    padding: var(--card-padding);
+}
+
+:is(.login-form, .register-form, .address-form) {
+    display: grid;
+    gap: 1.25rem;
+}
+
+:is(.login-field, .register-field, .address-field) {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+:is(.login-field, .register-field, .address-field) label {
+    font-weight: 600;
+}
+
+:is(.login-field, .register-field, .address-field) :is(.p-inputtext, .p-password),
+:is(.login-button, .register-button) {
+    width: 100%;
+}
+
+:is(.login-footer, .register-footer) {
+    text-align: center;
+}
+
+:is(.login-footer, .register-footer) a {
+    color: var(--hover-color);
+    font-weight: 600;
 }

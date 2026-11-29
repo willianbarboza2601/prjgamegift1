@@ -7,7 +7,6 @@ import { save } from "@/services/address-service";
 import "./style.css";
 import { useState } from "react";
 import { findByCep } from "@/services/viacep-service";
-import { Divider } from "primereact/divider";
 
 interface AddressFormProps {
     visible: boolean;

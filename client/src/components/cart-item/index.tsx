@@ -16,6 +16,8 @@ export default function CartItem({ item, onQuantityChange, onRemove }: CartItemP
         currency: "BRL"
     });
 
+    const { productId } = item;
+
     return(
         <article className="cart-item">
             <img
@@ -39,8 +41,12 @@ export default function CartItem({ item, onQuantityChange, onRemove }: CartItemP
             <div className="cart-item-quantity-buttons">
                          <button
                             type="button"
-                            disabled={item.quantity <= 1}
-                            onClick={() => onQuantityChange(item.productId, item.quantity - 1)}
+                            disabled={productId === undefined || item.quantity <= 1}
+                            onClick={() => {
+                                if(productId !== undefined){
+                                    onQuantityChange(productId, item.quantity - 1)
+                                }
+                            }}
                         >
                             -
                         </button>
@@ -49,7 +55,11 @@ export default function CartItem({ item, onQuantityChange, onRemove }: CartItemP
 
                         <button
                             type="button"
-                            onClick={() => onQuantityChange(item.productId, item.quantity + 1)}
+                            onClick={() => {
+                                if(productId !== undefined){
+                                    onQuantityChange(productId, item.quantity + 1)
+                                }         
+                            }}
                         >
                             +
                         </button>
@@ -62,7 +72,11 @@ export default function CartItem({ item, onQuantityChange, onRemove }: CartItemP
                     text
                     rounded
                     aria-label={`Remover ${item.name} do carrinho`}
-                    onClick={() => onRemove(item.productId)}
+                    onClick={() => {
+                        if(productId !== undefined){
+                            onRemove(productId)
+                        }         
+                    }}
                 />
             </div>
         </article>

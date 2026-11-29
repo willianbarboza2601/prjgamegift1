@@ -1,15 +1,7 @@
-.order-review-page {
-    min-height: 100vh;
-    padding: 2rem 3rem;
-    background-color: #350638;
-    color: white;
-    text-align: left;
-}
-
 .order-review-content {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 350px;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+    gap: var(--section-gap);
     align-items: start;
 }
 
@@ -19,18 +11,16 @@
     flex-direction: column;
     gap: 1rem;
 
-    padding: 1.5rem;
-    background-color: #21182b;
-    border: 1px solid #594669;
-    border-radius: 0.75rem;
+    padding: var(--card-padding);
 }
 
 .order-review-item {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: 1rem;
     padding: 1rem 0;
-    border-bottom: 1px solid #594669;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .order-review-address,
@@ -38,11 +28,10 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    margin-top: 1.5rem;
-    padding: 1.5rem;
-    border: 1px solid #594669;
-    border-radius: 0.75rem;
-    background-color: #21182b;
+    margin-top: 0.5rem;
+    padding: var(--card-padding);
+    background: var(--page-background);
+    border-radius: var(--control-radius);
 }
 
 .order-review-address h2,
@@ -57,7 +46,7 @@
 
 .order-review-address i,
 .order-review-freight i {
-    color: #c084fc;
+    color: var(--hover-color);
 }
 
 @media (max-width: 900px) {
@@ -65,7 +54,8 @@
         grid-template-columns: 1fr;
     }
 
-    .order-review-item {
-        flex-wrap: wrap;
-    }
+}
+
+.order-review-summary p {
+    margin: 0;
 }

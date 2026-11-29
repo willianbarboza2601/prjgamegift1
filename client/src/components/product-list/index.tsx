@@ -13,6 +13,7 @@ export default function ProductList() {
     const [ searchParams ] = useSearchParams();
 
     const categoryId = searchParams.get("category");
+    const query = (searchParams.get("q") ?? "").trim();
 
     useEffect(() => {
         const loadProducts = async () => {
@@ -36,17 +37,17 @@ export default function ProductList() {
 
     }, []);
 
-    const filteredProducts = categoryId
-    ? products.filter(
-        (product) => product.category.id === Number(categoryId)
-    )
-    : products;
+    const normalizedQuery = query.toLowerCase();
+    const filteredProducts = products.filter((product) =>
+        (!categoryId || product.category.id === Number(categoryId)) &&
+        (!normalizedQuery || product.name.toLowerCase().includes(normalizedQuery))
+    );
 
     return(
         <section className="products-list">
 
             <h1>
-                {categoryId
+                {query ? `Resultados para “${query}”` : categoryId
                     ? "Produtos da categoria"
                     : "Todos os produtos"}
             </h1>

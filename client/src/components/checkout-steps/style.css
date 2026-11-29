@@ -1,67 +1,54 @@
 .checkout-steps-container {
-    padding: 1.5rem;
-    margin-bottom: 2rem;
-
-    background-color: #21182b;
-    border: 1px solid #594669;
-    border-radius: 0.75rem;
+    padding: var(--card-padding);
+    margin-bottom: var(--section-gap);
 }
 
-.checkout-steps .p-steps-number {
+.checkout-steps .p-steps-number,
+.checkout-steps .p-steps-item::before {
     display: none;
+}
+
+.checkout-steps ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.25rem;
 }
 
 .checkout-steps .p-steps-item .p-menuitem-link {
     display: flex;
     flex-direction: row;
-    align-items: center;
+    justify-content: center;
     gap: 0.5rem;
-
-    background: #21182b;
-    padding: 0.5rem;
-    text-decoration: none;
-}
-
-.checkout-steps .p-menuitem-icon {
-    color: #b9aac6;
-    font-size: 1.1rem;
+    width: 100%;
+    padding: 0.5rem 0.25rem;
+    background: transparent;
+    border-radius: var(--control-radius);
+    color: var(--text-muted);
 }
 
 .checkout-steps .p-steps-title {
     margin: 0;
-    color: #b9aac6;
-    font-size: 0.9rem;
+    color: inherit;
+    font-size: 0.875rem;
+    white-space: normal;
+    text-align: center;
 }
 
-.checkout-steps .p-steps-item.p-highlight .p-menuitem-icon,
-.checkout-steps .p-steps-item.p-highlight .p-steps-title {
-    color: #ffffff;
-}
-
-.checkout-steps .p-steps-item::before {
-    top: 50%;
-    margin-top: 0;
-    border-top: 1px solid #4f4358;
-}
-
-.checkout-steps .p-steps-item .p-menuitem-link {
-    display: inline-flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-
-    width: max-content;
-    margin: 0 auto;
-    padding: 0.5rem 1rem;
-
-    position: relative;
-    z-index: 1;
-
-    background-color: #21182b;
-    text-decoration: none;
+.checkout-steps .p-steps-item.p-highlight .p-menuitem-link {
+    background: var(--primary-color);
+    color: var(--text-light);
 }
 
 .checkout-steps .p-steps-item.p-disabled {
     opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .checkout-steps .p-steps-item .p-menuitem-link {
+        flex-direction: column;
+    }
+
+    .checkout-steps .p-steps-title {
+        font-size: 0.75rem;
+    }
 }

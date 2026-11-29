@@ -7,8 +7,8 @@ export default function HomeBanner() {
     return(
         <section className="home-banner">
             <div className="home-banner-content">
-                <h1>Gift cards é na GameGift!</h1>
-                <p>Encontre seu jogo favorito e compre seus gift cards com cupom de desconto!</p>
+                <h1>Jogos é na GameGift!</h1>
+                <p>Encontre seu desejado game e compre instantaneamente!</p>
                 <Link to="/products">
                     <Button label="Ver produtos" />
                 </Link>

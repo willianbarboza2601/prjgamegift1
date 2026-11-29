@@ -1,13 +1,28 @@
 import { Menubar } from "primereact/menubar";
 import type { MenuItem } from "primereact/menuitem";
-import { Link, useNavigate } from "react-router-dom";
+import type { FormEvent } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/hooks/use-auth";
 import "./style.css";
 
 export default function TopMenu(){
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const query = searchParams.get("q") ?? "";
 
     const { authenticated, authenticatedUser, handleLogout } = useAuth();
+
+    function handleSearch(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const name = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+        const params = new URLSearchParams();
+        const category = searchParams.get("category");
+
+        if (category) params.set("category", category);
+        if (name) params.set("q", name);
+
+        navigate({ pathname: "/products", search: params.toString() });
+    }
 
     const userItem: MenuItem = authenticated
         ? {
@@ -70,10 +85,19 @@ export default function TopMenu(){
     );
 
     const searchfield = (
-        <div className="menu-search" >
-            <input type="search" placeholder="Pesquisar jogos" aria-label="Pesquisar jogos"/>
-            <i className="pi pi-search" aria-hidden="true" />
-        </div>
+        <form className="menu-search" role="search" onSubmit={handleSearch}>
+            <input
+                key={query}
+                type="search"
+                name="q"
+                defaultValue={query}
+                placeholder="Pesquisar jogos"
+                aria-label="Pesquisar jogos"
+            />
+            <button type="submit" aria-label="Pesquisar">
+                <i className="pi pi-search" aria-hidden="true" />
+            </button>
+        </form>
         
     );
 

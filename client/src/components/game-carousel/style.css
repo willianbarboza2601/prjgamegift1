@@ -1,47 +1,25 @@
 .game-carousel-item img {
+    display: block;
     width: 100%;
-    height: 220px;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
-    border-radius: 2rem;
-}
-
-.game-carousel-item h1 {
-    text-align: left;
-    color: rgb(223, 222, 222);
-    font-size: 2.5rem;
-    font-weight: 700;
+    border-radius: var(--card-radius);
 }
 
 .game-carousel .p-carousel-indicator button {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: #777;
-    transition: all 0.3s ease;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 1rem;
+    background: var(--text-muted);
 }
 
 .game-carousel .p-carousel-indicator.p-highlight button {
-    width: 32px;
-    background-color: #8b5cf6;
-    border-radius: 10px;
+    width: 2rem;
+    background: var(--hover-color);
 }
 
-.game-carousel .p-carousel-container {
-    position: relative;
-}
-
-.game-carousel .p-carousel-prev,
-.game-carousel .p-carousel-next {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-}
-
-.game-carousel .p-carousel-prev {
-    left: 0.5rem;
-}
-
-.game-carousel .p-carousel-next {
-    right: 0.5rem;
+.game-carousel-item a {
+    display: block;
+    border-radius: var(--card-radius);
+    outline-offset: -3px;
 }

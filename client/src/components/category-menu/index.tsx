@@ -2,10 +2,19 @@ import { useEffect, useState } from "react";
 import type { ICategory } from "@/commons/type";
 import { findAll } from "@/services/category-service";
 import "./style.css";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 export default function CategoryMenu() {
     const [ categories, setCategories ] = useState<ICategory[]>([]);
+    const [searchParams] = useSearchParams();
+    const query = searchParams.get("q");
+
+    function productsLink(categoryId?: number) {
+        const params = new URLSearchParams();
+        if (categoryId !== undefined) params.set("category", String(categoryId));
+        if (query) params.set("q", query);
+        return { pathname: "/products", search: params.toString() };
+    }
 
     useEffect(() => {
         const loadCategories = async () => {
@@ -27,7 +36,7 @@ export default function CategoryMenu() {
     return (
         <nav className="category-menu">
             <Link
-                to="/products"
+                to={productsLink()}
                 className="category-menu-items"
             >
                 Todos
@@ -36,7 +45,7 @@ export default function CategoryMenu() {
             {categories.map((category) => (
                 <Link
                     key={category.id}
-                    to={`/products?category=${category.id}`}
+                    to={productsLink(category.id)}
                     className="category-menu-item"
                 >
                     {category.name}

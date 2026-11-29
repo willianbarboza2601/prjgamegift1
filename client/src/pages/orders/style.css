@@ -1,33 +1,11 @@
 .order-card {
-    background-color: #241b30;
-    color: white;
-    border: 1px solid #594669;
-    border-radius: 0.75rem;
-    padding: 1.5rem;
-}
-
-.orders-page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
-}
-
-.orders-page h1 {
-    margin-bottom: 2rem;
-    font-size: 1.8rem;
+    padding: var(--card-padding);
 }
 
 .orders-list {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-}
-
-.order-card {
-    background-color: #241b30;
-    border: 1px solid #594669;
-    border-radius: 0.75rem;
-    padding: 1.5rem;
 }
 
 .order-card-header {
@@ -37,7 +15,7 @@
     flex-wrap: wrap;
     gap: 1rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid #ffffff20;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .order-card-header h2 {
@@ -45,7 +23,7 @@
 }
 
 .order-card-header span {
-    color: #c4b7d2;
+    color: var(--text-muted);
     font-size: 0.9rem;
 }
 
@@ -60,35 +38,29 @@
     align-items: center;
     gap: 1rem;
     padding: 1rem 0;
-    border-bottom: 1px solid #ffffff20;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .order-card-item a {
-    color: white;
+    color: var(--text-light);
     text-decoration: none;
 }
 
 .order-card-item a:hover {
-    color: #c084fc;
+    color: var(--hover-color);
 }
 
 .order-card-item strong {
     text-align: right;
 }
 
-.order-card-details {
-    padding: 1rem 0;
-}
-
-.order-card-details p {
-    margin: 0.5rem 0;
-}
-
 .order-card-total {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid #ffffff20;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-top: 1px solid var(--border-color);
     padding-top: 1rem;
 }
 
@@ -102,31 +74,31 @@
     align-items: center;
     justify-content: center;
     min-height: 40vh;
+    text-align: center;
     gap: 1rem;
 }
 
 .orders-empty i {
     font-size: 4rem;
-    color: #c084fc;
+    color: var(--hover-color);
 }
 
 .orders-empty a {
-    color: #c084fc;
+    color: var(--hover-color);
     text-decoration: none;
 }
 
 .order-card-details {
     padding: 1rem 0;
-    text-align: left;
 }
 
 .order-card-details p {
     margin: 0.5rem 0;
-    color: #d1c5df;
+    color: var(--text-muted);
 }
 
 .order-card-details strong {
-    color: white;
+    color: var(--text-light);
 }
 
 @media (max-width: 600px) {
